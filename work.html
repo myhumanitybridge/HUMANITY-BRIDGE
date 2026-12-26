@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work and jobs | Humanity Bridge</title>
+<style>
+:root{--bg:#f2f7f6;--card:#fff;--ink:#12312e;--line:#b8cfcb;--go:#0b6e63;--on:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1b1a;--card:#162826;--ink:#e6f2f0;--line:#345552;--go:#5fd1c0;--on:#08201d;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1.25rem}
+h1{line-height:1.15}
+label{display:block;margin-top:1rem;font-weight:600}
+input,select,textarea,button{box-sizing:border-box;width:100%;font:inherit;padding:.7rem;margin-top:.3rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button{background:var(--go);color:var(--on);font-weight:700;margin-top:1.2rem}
+.match{background:var(--card);border-left:5px solid var(--go);padding:.8rem 1rem;margin-top:1rem}
+a{color:var(--go)}
+ul{list-style:none;padding:0}
+li{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:.6rem}
+li a{display:block;padding:.8rem 1rem;color:var(--go);font-weight:700;text-decoration:none}
+li span{display:block;color:var(--ink);font-weight:400;font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html">Back to home</a>
+<h1>Work and jobs</h1>
+<p><a href="#hire">I need work done</a><br><a href="#jobs">I am looking for work</a><br><a href="#join">Join as a freelancer</a></p>
+
+
+<h2 id="hire">Tell our agent what work you need done</h2>
+<form id="f">
+<label for="cat">Type of work</label>
+<select id="cat">
+<option value="design">Design</option>
+<option value="writing">Writing and translation</option>
+<option value="web">Website</option>
+<option value="video">Video editing</option>
+<option value="data">Data entry</option>
+</select>
+<label for="need">Describe your work</label>
+<textarea id="need" rows="4" required placeholder="I need a logo for my small shop"></textarea>
+<label for="skill">Main skill (2 or 3 words)</label>
+<input id="skill" required placeholder="logo design">
+<label for="budget">Your budget (US dollars)</label>
+<input id="budget" type="number" min="1" required>
+<label for="pay">How would you like to pay the freelancer?</label>
+<select id="pay">
+<option>Not sure yet</option>
+<optgroup label="Inside Pakistan">
+<option>JazzCash</option>
+<option>Easypaisa</option>
+<option>NayaPay</option>
+<option>SadaPay</option>
+<option>Raast</option>
+<option>Bank transfer</option>
+</optgroup>
+<optgroup label="International">
+<option>Payoneer</option>
+<option>Wise</option>
+<option>PayPal (not available to Pakistan accounts)</option>
+<option>International bank transfer (SWIFT)</option>
+<option>Western Union</option>
+<option>Remitly</option>
+</optgroup>
+</select>
+<p>Humanity Bridge does not collect or hold money. Agree on the price and work in writing, and pay in small parts as work is delivered.</p>
+<button>Find matches</button>
+</form>
+<div id="out" aria-live="polite"></div>
+
+
+
+<h2 id="jobs">Search work on many websites</h2>
+<label for="q">Type your skill, then tap a website</label>
+<input id="q" placeholder="logo design">
+<ul id="list"></ul>
+<p>Never pay anyone to give you a job. Read each website’s fees and rules before you join.</p>
+<h2 id="join">Join as a freelancer</h2>
+<p><a href="mailto:helphumanitybridge@gmail.com?subject=Join%20as%20freelancer&body=Name%3A%0ASkills%3A%0AStarting%20price%20(USD)%3A%0ASample%20link%3A">Email us your skills and sample work</a></p>
+</main>
+<script>
+(function(){
+// Add real people here, only with their permission. Example:
+// {name:"Name",cat:"design",skills:["logo","poster"],price:10,contact:"email@example.com"},
+const freelancers = [
+];
+
+function el(tag, text, parent){
+  const e = document.createElement(tag);
+  e.textContent = text;
+  parent.appendChild(e);
+  return e;
+}
+
+document.getElementById("f").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  const cat = document.getElementById("cat").value;
+  const need = document.getElementById("need").value.trim();
+  const budget = Number(document.getElementById("budget").value);
+  const words = need.toLowerCase().split(/\W+/);
+  const out = document.getElementById("out");
+  const pay = "\nPayment: " + document.getElementById("pay").value;
+  out.textContent = "";
+
+  const matches = freelancers
+    .filter(p => p.cat === cat && p.price <= budget)
+    .map(p => ({p: p, score: p.skills.filter(s => words.includes(s.toLowerCase())).length}))
+    .sort((a, b) => b.score - a.score || a.p.price - b.p.price)
+    .slice(0, 3);
+
+  matches.forEach(function(m){
+    const box = el("div", "", out);
+    box.className = "match";
+    el("strong", m.p.name, box);
+    el("div", "Skills: " + m.p.skills.join(", "), box);
+    el("div", "Starts at $" + m.p.price, box);
+    el("a", "Contact", box).href = "mailto:" + m.p.contact + "?subject=Work%20request&body=" + encodeURIComponent(need + "\nBudget: $" + budget + pay);
+  });
+
+  if(!matches.length){
+    const box = el("div", "", out);
+    box.className = "match";
+    el("div", "No match yet. Send us your request and we will look for someone.", box);
+    el("a", "Email my request", box).href = "mailto:helphumanitybridge@gmail.com?subject=Work%20request&body=" +
+      encodeURIComponent("Type: " + cat + "\nBudget: $" + budget + "\n\n" + need + pay);
+  }
+
+  const q = encodeURIComponent(document.getElementById("skill").value.trim());
+  const more = el("div", "", out);
+  more.className = "match";
+  el("strong", "Also search other websites", more);
+  [["Fiverr","https://www.fiverr.com/search/gigs?query="],
+   ["Upwork","https://www.upwork.com/nx/search/talent/?q="],
+   ["LinkedIn","https://www.linkedin.com/search/results/people/?keywords="]
+  ].forEach(function(s){
+    const a = el("a", "Search on " + s[0], el("div", "", more));
+    a.href = s[1] + q;
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+});
+})();
+(function(){
+// Add more sites here: [name, note, link]. {q} is replaced by the search words.
+const sites = [
+["Upwork","Freelance jobs","https://www.upwork.com/nx/search/jobs/?q={q}"],
+["Freelancer","Freelance projects","https://www.freelancer.com/jobs/?keyword={q}"],
+["Fiverr","See what others sell, then make your gig","https://www.fiverr.com/search/gigs?query={q}"],
+["PeoplePerHour","Freelance work","https://www.peopleperhour.com/"],
+["Guru","Freelance work","https://www.guru.com/"],
+["LinkedIn Jobs","Jobs worldwide","https://www.linkedin.com/jobs/search/?keywords={q}"],
+["Indeed Pakistan","Jobs in Pakistan","https://pk.indeed.com/jobs?q={q}"],
+["Rozee.pk","Jobs in Pakistan","https://www.rozee.pk/"],
+["Mustakbil","Jobs in Pakistan","https://www.mustakbil.com/"],
+["Remote OK","Remote jobs","https://remoteok.com/"],
+["We Work Remotely","Remote jobs","https://weworkremotely.com/"],
+["Remotive","Remote jobs","https://remotive.com/"]
+];
+const q = document.getElementById("q");
+const links = sites.map(function(s){
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  const note = document.createElement("span");
+  a.textContent = s[0];
+  note.textContent = s[1];
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.appendChild(note);
+  li.appendChild(a);
+  document.getElementById("list").appendChild(li);
+  return [a, s[2]];
+});
+function update(){
+  links.forEach(function(l){ l[0].href = l[1].replace("{q}", encodeURIComponent(q.value.trim())); });
+}
+q.addEventListener("input", update);
+update();
+})();
+</script>
+</body>
+</html>
