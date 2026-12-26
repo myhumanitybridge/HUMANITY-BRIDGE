@@ -1,79 +1,115 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Humanity Bridge: free learning, jobs and career help</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Humanity Bridge connects people with job opportunities and free learning resources.">
+<title>Humanity Bridge | Learn More. Grow Together.</title>
 <style>
-:root{color-scheme:light;--bg:#f5f7fa;--card:#fff;--ink:#17253a;--muted:#526075;--line:#dbe2ea;--navy:#0b2a4a;--gold:#f2b134;--link:#0b5cad}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1622;--card:#152232;--ink:#edf2f7;--muted:#a9b7c8;--line:#2a3a4e;--link:#8cc4ff}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-nav{position:sticky;top:0;background:var(--navy);padding:12px 16px;display:flex;gap:18px;overflow-x:auto;white-space:nowrap}
-nav a{color:#fff;text-decoration:none;font-weight:600}
-header{background:var(--navy);color:#fff;text-align:center;padding:48px 20px 56px;border-bottom:5px solid var(--gold)}
-h1{font-size:2.3rem;margin:0 0 10px;line-height:1.2}
-header p{max-width:520px;margin:0 auto 24px}
-.btn{display:inline-block;background:var(--gold);color:#17253a;padding:12px 22px;border-radius:8px;font-weight:700;text-decoration:none;margin:4px}
-main{max-width:760px;margin:auto;padding:8px 16px}
-section{scroll-margin-top:56px;padding-top:24px}
-h2{font-size:1.35rem;margin:0 0 12px}
-.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;text-decoration:none;color:var(--muted)}
-.card b{display:block;color:var(--link);font-size:1.08rem}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
-.warn{border-left:6px solid var(--gold)}
-footer{background:var(--navy);color:#dce6f2;padding:28px 20px;margin-top:32px;font-size:.9rem;text-align:center}
+body{margin:0;font-family:Arial,sans-serif;color:#20313b;background:#f8fbfb;line-height:1.55}
+.wrap{width:min(1000px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid #dce7e9;position:sticky;top:0;z-index:5;padding:12px 0}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+header a{text-decoration:none;color:#123047;font-weight:700;font-size:14px}
+nav{display:flex;gap:16px}
+.hero{background:#eaf5f7;padding:44px 0}
+h1{color:#123047;font-size:clamp(34px,7vw,52px);line-height:1.1;margin:0 0 12px}
+h2{color:#123047;margin:0 0 6px}
+section{padding:40px 0}
+.btn{display:inline-block;border:1px solid #176b87;border-radius:10px;padding:12px 18px;background:#176b87;color:#fff;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer}
+.btn.alt{background:#fff;color:#123047}
+.actions,form{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+input{flex:1;min-width:180px;padding:12px;border:1px solid #cbdde1;border-radius:10px;font-size:16px}
+.cats,.jobs{display:grid;gap:12px;margin-top:18px}
+.cats{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.jobs{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cats button{background:#fff;border:1px solid #dce7e9;border-radius:12px;padding:14px;font-size:14px;font-weight:700;color:#123047;text-align:left;cursor:pointer}
+.cats button.active{border:2px solid #1b9a8a}
+.job{background:#fff;border:1px solid #dce7e9;border-radius:14px;padding:18px}
+.job h3{margin:0;font-size:17px;color:#123047}
+.job p{margin:6px 0 12px;font-size:13px;color:#64747d}
+.job a{color:#176b87;font-weight:700}
+#empty{display:none}
+.learn{background:#123047;color:#fff}
+.learn h2{color:#fff}
+footer{background:#0d2637;color:#d4e2e8;padding:24px 0;font-size:13px;overflow-wrap:anywhere}
+footer a{color:#fff}
 </style>
 </head>
 <body>
-<nav><a href="#courses">Courses</a><a href="#jobs">Jobs</a><a href="#cv">CV &amp; Interview</a><a href="#about">About</a></nav>
-<header>
-<h1>Humanity Bridge</h1>
-<p>Your free starting point for learning, jobs and career growth.</p>
-<a class="btn" href="#courses">Start learning</a>
-<a class="btn" href="#jobs">Find jobs</a>
-</header>
+<header><div class="wrap">
+  <a href="#">🌉 HUMANITY BRIDGE</a>
+  <nav><a href="#jobs">Jobs</a><a href="#categories">Categories</a><a href="#learning">Learn</a></nav>
+</div></header>
+
 <main>
-<section id="courses">
-<h2>Free online courses</h2>
-<a class="card" href="https://www.freecodecamp.org"><b>freeCodeCamp</b>Learn coding by practice.</a>
-<a class="card" href="https://www.khanacademy.org"><b>Khan Academy</b>Maths, science and more.</a>
-<a class="card" href="https://skillshop.withgoogle.com"><b>Google Skillshop</b>Training on Google tools.</a>
-<a class="card" href="https://learn.microsoft.com/training"><b>Microsoft Learn</b>Computer and cloud skills.</a>
-<a class="card" href="https://www.open.edu/openlearn"><b>OpenLearn</b>Short courses from The Open University.</a>
-</section>
-<section id="jobs">
-<h2>Jobs, internships and remote work</h2>
-<a class="card" href="https://www.njp.gov.pk"><b>National Jobs Portal</b>Government jobs in Pakistan.</a>
-<a class="card" href="https://www.linkedin.com/jobs"><b>LinkedIn Jobs</b>Jobs in many countries. Sign in may be needed.</a>
-<a class="card" href="https://www.un.org/en/node/177723"><b>UN Careers</b>United Nations jobs and internships.</a>
-<a class="card" href="https://remoteok.com"><b>Remote OK</b>Remote jobs. Some are limited to certain countries.</a>
-<a class="card" href="https://weworkremotely.com"><b>We Work Remotely</b>Remote jobs.</a>
-</section>
-<section class="box warn">
-<h2>Stay safe from job scams</h2>
-<p>Do not pay anyone to get a job. Never share your OTP, password or bank PIN. Check the employer's official website before you apply.</p>
-</section>
-<section id="cv">
-<h2>CV and interview help</h2>
-<div class="box">
-<ul>
-<li>Keep your CV to one or two pages.</li>
-<li>Put your skills and recent work first.</li>
-<li>Read about the employer before the interview.</li>
-<li>Practise a one-minute introduction.</li>
-</ul>
-</div>
-</section>
-<section id="about">
-<h2>About us</h2>
-<p>Humanity Bridge helps people find free learning and work opportunities. We are a new project.</p>
-</section>
+<div class="hero"><div class="wrap">
+  <h1>Build your future.<br>Start here.</h1>
+  <p>Find job opportunities, grow your skills with free learning, and take your next step.</p>
+  <div class="actions">
+    <a class="btn" href="#jobs">Find Work</a>
+    <a class="btn alt" href="mailto:helphumanitybridge@gmail.com?subject=I%20want%20to%20hire">Hire Someone</a>
+  </div>
+  <form id="form"><input id="search" type="search" placeholder="Search jobs or skills" aria-label="Search jobs"><button class="btn">Search</button></form>
+</div></div>
+
+<section id="categories"><div class="wrap">
+  <h2>Job categories</h2>
+  <div class="cats">
+    <button data-c="Technology">💻 Technology</button>
+    <button data-c="Design">🎨 Design</button>
+    <button data-c="Writing">✍️ Writing</button>
+    <button data-c="Customer Support">🎧 Customer Support</button>
+    <button data-c="Marketing">📣 Marketing</button>
+    <button data-c="Education">📚 Education</button>
+  </div>
+</div></section>
+
+<section id="jobs"><div class="wrap">
+  <h2>Sample job opportunities</h2>
+  <p>These are examples only, not real vacancies.</p>
+  <button class="btn alt" id="all" type="button">Show all jobs</button>
+  <div class="jobs" id="list"></div>
+  <p id="empty">No matching jobs. Try another search.</p>
+</div></section>
+
+<section id="learning" class="learn"><div class="wrap">
+  <h2>Learn new skills for free</h2>
+  <p>Take a step towards your goals.</p>
+  <a class="btn alt" href="https://www.khanacademy.org/" target="_blank" rel="noopener">Start learning</a>
+</div></section>
 </main>
-<footer>
-<p><b>Disclaimer:</b> We are not an employer or a recruiter, and we are not connected to the websites listed. Terms and prices can change, so check each official site.</p>
-<p><b>Privacy:</b> This page has no forms or analytics. The hosting service and linked websites may collect data under their own policies.</p>
-</footer>
+
+<footer><div class="wrap">
+  <strong>HUMANITY BRIDGE</strong><br>
+  Contact: <a href="mailto:helphumanitybridge@gmail.com">helphumanitybridge@gmail.com</a>
+</div></footer>
+
+<script>
+const jobs=[
+ ["Junior Web Developer","Technology","Entry level, remote"],
+ ["Social Media Graphic Designer","Design","Freelance, remote"],
+ ["English Content Writer","Writing","Part time, remote"],
+ ["Customer Support Assistant","Customer Support","Entry level, remote"],
+ ["Digital Marketing Intern","Marketing","Internship, hybrid"],
+ ["Online Learning Tutor","Education","Part time, remote"]
+];
+const $=id=>document.getElementById(id);
+const cats=document.querySelectorAll(".cats button");
+let cat="";
+function show(){
+  const q=$("search").value.trim().toLowerCase();
+  const found=jobs.filter(j=>(!cat||j[1]===cat)&&j.join(" ").toLowerCase().includes(q));
+  $("list").innerHTML=found.map(j=>`<article class="job"><h3>${j[0]}</h3><p>${j[1]}. ${j[2]}. Sample listing.</p><a href="mailto:helphumanitybridge@gmail.com?subject=${encodeURIComponent(j[0])}">Ask about this job</a></article>`).join("");
+  $("empty").style.display=found.length?"none":"block";
+  cats.forEach(b=>b.classList.toggle("active",b.dataset.c===cat));
+}
+$("form").onsubmit=e=>{e.preventDefault();show();$("jobs").scrollIntoView()};
+cats.forEach(b=>b.onclick=()=>{cat=cat===b.dataset.c?"":b.dataset.c;show();$("jobs").scrollIntoView()});
+$("all").onclick=()=>{cat="";$("search").value="";show()};
+show();
+</script>
 </body>
 </html>
