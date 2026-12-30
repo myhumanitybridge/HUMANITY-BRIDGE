@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in | Humanity Bridge</title>
+<style>
+:root{--bg:#e8eef2;--card:#fff;--ink:#13293d;--accent:#006d77;--line:#b8c5cf}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1b26;--card:#162a3a;--ink:#e8eef2;--accent:#3fa7ad;--line:#3b5366}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS",system-ui,sans-serif}
+main{width:100%;max-width:400px;background:var(--card);padding:0 28px 28px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+header{margin:0 -28px 18px;padding:28px;background:#13293d;color:#fff;border-bottom:4px dashed #f2b134}
+header h1{margin:0;font:700 2.1rem/1.1 Georgia,serif}
+header p{margin:8px 0 0}
+header a{color:#f2b134}
+label{display:block;margin-top:12px}
+input,button,textarea{width:100%;padding:12px;margin-top:6px;font:inherit;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit}
+button{cursor:pointer;margin-top:14px}
+button.main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+button.link{border:0;text-decoration:underline;margin-top:6px}
+fieldset{border:1px solid var(--line);border-radius:10px}
+#role label{display:flex;gap:10px;align-items:center;padding:10px;margin-top:8px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+#role label:has(:checked){border-color:var(--accent);box-shadow:inset 5px 0 var(--accent)}
+input[type=radio],input[type=checkbox]{width:auto}
+#role input{margin:0}
+#msg{min-height:1.5em;margin:12px 0 0}
+:focus-visible{outline:3px solid #f2b134;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Humanity Bridge</h1>
+    <p>Find work or hire someone. <a href="index.html">Back to home</a></p>
+  </header>
+  <fieldset id="role">
+    <legend>New here? I want to</legend>
+    <label><input type="radio" name="role" value="client" checked> Hire a freelancer</label>
+    <label><input type="radio" name="role" value="freelancer"> Work as a freelancer</label>
+  </fieldset>
+  <form id="form">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" minlength="6" required>
+    <label><input type="checkbox" id="show"> Show password</label>
+    <button class="main">Log in</button>
+  </form>
+  <button id="signup">Create account</button>
+  <button id="google">Continue with Google</button>
+  <button id="reset" class="link">Forgot password?</button>
+  <form id="profile" hidden>
+    <label>Full name<input name="name" required maxlength="60"></label>
+    <label>Skill or business<input name="skill" required maxlength="60"></label>
+    <label>Hourly rate or budget (USD)<input name="rate" type="number" min="1"></label>
+    <label>About you<textarea name="bio" rows="3" maxlength="500"></textarea></label>
+    <button class="main">Save profile</button>
+  </form>
+  <button id="logout" hidden>Log out</button>
+  <p id="msg" role="status"></p>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+  signInWithPopup, GoogleAuthProvider, sendPasswordResetEmail, onAuthStateChanged, signOut }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+// Yahan apni Firebase config paste karein
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const say = text => $("msg").textContent = text;
+
+// Role sirf pehli baar save hota hai
+const saveRole = async user => {
+  const ref = doc(db, "users", user.uid);
+  if (!(await getDoc(ref)).exists())
+    await setDoc(ref, { email: user.email, role: document.querySelector("[name=role]:checked").value });
+};
+
+const errors = {
+  "auth/invalid-credential": "Email or password is wrong.",
+  "auth/email-already-in-use": "This email already has an account. Log in instead.",
+  "auth/weak-password": "Use at least 6 characters.",
+  "auth/unauthorized-domain": "Add this domain in Firebase Authorized domains."
+};
+const run = async (task, done) => {
+  say("Please wait…");
+  try { await task(); say(done); }
+  catch (e) { say(errors[e.code] || "Something went wrong: " + e.code); }
+};
+
+$("form").onsubmit = e => {
+  e.preventDefault();
+  run(() => signInWithEmailAndPassword(auth, $("email").value, $("password").value), "Logged in.");
+};
+$("signup").onclick = () => {
+  if ($("form").reportValidity())
+    run(async () => saveRole((await createUserWithEmailAndPassword(auth, $("email").value, $("password").value)).user), "Account created.");
+};
+$("google").onclick = () => run(async () => saveRole((await signInWithPopup(auth, new GoogleAuthProvider())).user), "Logged in.");
+$("reset").onclick = () => {
+  if ($("email").reportValidity())
+    run(() => sendPasswordResetEmail(auth, $("email").value), "If this email has an account, a reset link is on its way.");
+};
+$("logout").onclick = () => run(() => signOut(auth), "Logged out.");
+$("show").onchange = e => $("password").type = e.target.checked ? "text" : "password";
+$("profile").onsubmit = e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  run(() => updateDoc(doc(db, "users", auth.currentUser.uid), data), "Profile saved.");
+};
+
+onAuthStateChanged(auth, async user => {
+  $("profile").reset();
+  $("profile").hidden = !user;
+  $("form").hidden = $("signup").hidden = $("google").hidden = $("reset").hidden = !!user;
+  $("role").hidden = !!user;
+  $("logout").hidden = !user;
+  if (!user) return;
+  say("Logged in as " + user.email);
+  try {
+    const data = (await getDoc(doc(db, "users", user.uid))).data() || {};
+    for (const key of ["name", "skill", "rate", "bio"]) $("profile").elements[key].value = data[key] || "";
+  } catch (e) { say("Could not load profile: " + e.code); }
+});
+</script>
+</body>
+</html>
